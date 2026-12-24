@@ -16,8 +16,10 @@ pi ships four tools and [no permission system by design](https://agenticcontrolp
 
 ## Install
 
+Use Node.js 22 or newer. This command selects only pi and connects it to an ACP workspace.
+
 ```sh
-curl -sf https://agenticcontrolplane.com/install.sh | bash
+curl -sf https://agenticcontrolplane.com/install.sh | bash -s -- --only=pi
 ```
 
 That detects pi, drops this extension at `~/.pi/agent/extensions/acp.ts`, opens your browser once to sign in, and saves the key to `~/.acp/credentials`, which the extension reads on its own. There is no token to copy and nothing to export.
@@ -40,6 +42,10 @@ To confirm it loaded, look for the first governed call in your [activity log](ht
 </details>
 
 The extension imports only a **type** from pi (erased at runtime) and Node built-ins, so it has zero dependencies and no build step. It runs as-is the moment pi discovers it.
+
+## Verify your first call
+
+Restart pi and ask it to run `pwd` with its shell tool. Find the decision in [Activity → Calls](https://cloud.agenticcontrolplane.com/activity). If it’s missing, check that pi loaded `~/.pi/agent/extensions/acp.ts`. Tool checks work independently of [model cost tracking](#add-the-cost-x-ray).
 
 ## How it works
 
